@@ -1,0 +1,154 @@
+// VAR
+
+// COLORS — charte Manu Lasnier
+// Palette monochrome dérivée du bleu du logo : le bleu sert d'accent (~10 %),
+// jamais de fond de page.
+@color: #135286;      // bleu-ml : couleur principale, liens, boutons
+@color-s: #e7eef5;    // bleu-pale : fonds d'encarts, badges
+@color2-m: #1c619d;   // bleu-lumiere : survol de liens, illustrations
+@color2: #0f3d63;     // bleu-profond : titres, survol des boutons, menus
+@color2-s: #dbe5ef;   // bleu-pale un ton plus soutenu (bulles, onglets) — distinct de @color-s
+@color3: #2a7abf;     // bleu intermédiaire : 3e couleur de la charte (thèmes d'avatar, formulaires)
+@color3-s: #e3eff9;
+
+@fontcolor: #1d1d1b;  // encre
+@black: #000;
+@grey: #474748;       // texte appuyé
+@grey-light: #6b7280; // gris : texte secondaire, pictos (AA sur fond et fond-alt)
+@grey-lighter: #e5e7eb; // ligne : filets, bordures
+@bgcolor: #f5f7fa;    // fond-alt : fond de l'application (cartes en blanc)
+
+// STRUCTURE
+@rounded-item: 30px;
+@height-item: 50px;
+@height-sml-item: 40px;
+@height-big-item: 60px;
+
+// FONTS
+@font: "Outfit", sans-serif;
+
+@picto-font: "ml-support";
+@hash-icomoon: "dafbc7";
+
+// UI — couleurs d'état, saturées comme le bleu de la charte pour rester dans la même gamme
+@info: @color3;        // bleu
+@success: #0e8f55;     // vert
+@success-s: #e1f5eb;
+@warning: #e06c00;     // orange
+@warning-s: #fdefe0;
+@alert: #dc2626;       // rouge alerte
+@alert-s: #fdecec;
+
+// PICTO FONT
+@icon-ml: "\e900";
+@icon-user-1: "\e917";
+@icon-user-2: "\e91b";
+@icon-user-3: "\e91e";
+@icon-user-4: "\e929";
+@icon-user-5: "\e911";
+@icon-user-6: "\e914";
+@icon-user-7: "\e915";
+@icon-fingerprint: "\e92a";
+@icon-edit: "\e928";
+@icon-billing: "\e923";
+@icon-admin: "\e927";
+@icon-enterprise: "\e921";
+@icon-users: "\e920";
+@icon-support: "\e912";
+@icon-link: "\e907";
+@icon-file: "\e908";
+@icon-send: "\e90d";
+@icon-gears: "\e904";
+@icon-search: "\e906";
+@icon-prev: "\e905";
+@icon-next: "\e903";
+@icon-logout: "\e909";
+@icon-close: "\e90a";
+@icon-upload: "\e90e";
+@icon-more: "\e90f";
+@icon-eye: "\e910";
+@icon-eye-close: "\e913";
+@icon-plus: "\e916";
+@icon-heart: "\e918";
+@icon-check: "\e919";
+@icon-trash: "\e91d";
+@icon-download: "\e924";
+@icon-time: "\e925";
+@icon-blocks: "\e926";
+@icon-select: "\e922";
+@icon-rotate: "\e91f";
+@icon-linkedin: "\e902";
+
+// RESPONSIVE //
+@bp-xmobile: 489px;
+@xmobile:    ~"(max-width: @{bp-xmobile})";
+
+@only-desktop-xxl:  ~"(min-width: 1920px)";
+@only-desktop-wide: ~"(min-width: 1200px) and (max-width: @{bp-desktop-wide})";
+@only-desktop:      ~"(min-width: 1000px) and (max-width: @{bp-desktop})";
+@only-laptop:       ~"(min-width: 768px)  and (max-width: @{bp-laptop})";
+@only-tablet:       ~"(min-width: 640px)  and (max-width: @{bp-tablet})";
+@desktop-full: ~"(min-width: 768px) and (max-width: @{bp-desktop})";
+@mid-tablet:   ~"(max-width: 700px)";
+@no-tablet:    ~"(min-width: 768px)";
+@touch: ~"(hover: none) and (pointer: coarse)";
+
+// TABLEAUX //
+// Largeur mini d'une colonne « auteur » (avatar 46px + gap + nom sur une ligne)
+@col-author: 190px;
+
+// POPUP //
+// Marge haute/basse du popup : sert à la fois au décalage et au calcul de sa hauteur max
+@popup-gap: 8%;
+@popup-gap-laptop: 5%;
+
+:root {
+    --wrap-w: 1770px;
+    --wrap-p: 15px;
+    --header-w: 300px;
+    --header-h: 120px;
+    --logo-w: 230px;
+    --content-p: 25px;
+    --height-item: @height-item;
+    --fz-h1: 2.6rem;
+    --fz-h2: 2rem;
+    --fz-h3: 1.8rem;
+    --fz-h4: 1.8rem;
+    --fz-h5: 1.8rem;
+    --fz-base: 1.6rem;
+    --fz-sml: 1.4rem;
+    --fz-xsml: 1.25rem;
+    --bubble-bg: @color2-s;
+    --bubble-color: @grey;
+    --colorbox: @color2;
+    --colorbox-bg: @color2-s;
+    --colorbox-w: 60px;
+    --gap: 20px;
+    --cols-gap: 20px;
+    --pagination-color: #fff;
+    --pagination-bg: @color;
+    --pagination-border: @color;
+    --glass-btn-w: 66px;
+    --row-h: 80px;
+    --more-color: @color2;
+    --mood-w: 60px;
+    --gcols-gap: 40px;
+    --tag-h: 28px;
+    --avatar-w: 46px;
+    --chat-bar-h: 90px;
+
+    @media @desktop {
+        --header-w: 0;
+    }
+
+    @media @mobile {
+        --content-p: 20px;
+        --header-h: 90px;
+        --wrap-p: 10px;
+        --height-item: 44px;
+    }
+
+    @media @xmobile {
+        --content-p: 15px;
+    }
+}

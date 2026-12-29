@@ -1,0 +1,34 @@
+/////// FOOTER //////
+
+.main-footer {
+    min-height: 110px;
+    .flex(row,center,flex-start);
+} // footer
+
+.footer-credit {
+    width: 100%;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    font-weight: 600;
+
+    @media @mobile {
+        text-align: center;
+    }
+
+    a {
+        color: @grey-light;
+        opacity: 0.5;
+        .flex-i(row,center,center,6px);
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    // Logo ML monochrome (icône ml de la police, couleur héritée du lien)
+    .footer-logo {
+        flex-shrink: 0;
+        font-size: 1.7rem;
+    }
+}

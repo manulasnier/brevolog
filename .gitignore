@@ -1,0 +1,19 @@
+# Système et éditeurs
+._*
+.DS_Store
+.idea/
+.vscode/
+/.claude/launch.json
+/.claude/settings.local.json
+
+# Clés API : ne jamais versionner
+.env.local
+.env.*.local
+
+# Données Brevo gardées en cache
+/.cache/
+
+# Généré
+node_modules/
+/vendor/
+/dist/

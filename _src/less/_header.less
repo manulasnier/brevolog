@@ -1,0 +1,146 @@
+/////// HEADER //////
+
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-h);
+    z-index: 8650;
+    padding: 0 var(--content-p);
+    background-color: @bgcolor;
+    .flex(row,center,space-between,20px);
+
+    @media print {
+        display: none;
+    }
+}
+
+.header-logo {
+    position: relative;
+    flex-shrink: 0;
+    .flex(row,center,flex-start,10px);
+
+    .brand-txt {
+        @media @mobile {
+            display: none;
+        }
+    }
+
+    .badge-dev {
+        @media @mobile {
+            position: absolute;
+            top: -15px;
+            right: -16px;
+        }
+
+        @media @xmobile {
+            top: auto;
+            right: -60px;
+        }
+    }
+}
+
+.header-search {
+    flex-grow: 1;
+    max-width: 345px;
+    height: var(--height-item);
+    background-color: #fff;
+    border: 1px solid @grey-lighter;
+    padding: 0 18px;
+    gap: 10px;
+    .flex(row,center,flex-start);
+    .rounded(calc(var(--height-item) / 2));
+
+    &.focus {
+        border-color: @color;
+    }
+
+    i {
+        font-size: 2.8rem;
+        color: @color;
+        flex-shrink: 0;
+    }
+
+    input {
+        border: 0 none;
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: var(--fz-base);
+        color: @grey;
+        width: 100%;
+
+        &::placeholder {
+            color: @grey-light;
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+}
+
+.header-nav {
+    flex-shrink: 0;
+    gap: 8px;
+
+    > .btn {
+        @media @tablet {
+            padding: 0;
+            max-width: var(--height-item);
+            width: var(--height-item);
+        }
+    }
+}
+
+.main-menu {
+    position: relative;
+}
+
+.header-menu {
+    position: absolute;
+    top: calc(100% - 15px);
+    right: 15px;
+    width: 180px;
+    padding: 10px;
+    background-color: @color2;
+    color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+    .flex(column,stretch,flex-start,10px);
+    .rounded(20px);
+    .transition();
+
+    @media @mobile {
+         top: calc(100% - 4px);
+    }
+
+    @media @xmobile {
+        right: 5px;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        right: 24px;
+        bottom: 99%;
+        .triangle(top, 16px, 13px, @color2);
+    }
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+
+    .btn {
+        justify-content: flex-start;
+        padding: 0 10px;
+        gap: 10px;
+        .rounded(10px);
+    }
+}

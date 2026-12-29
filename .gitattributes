@@ -1,0 +1,23 @@
+# Fins de ligne LF pour tous les fichiers texte, y compris au checkout sous Windows
+# (Git for Windows installe core.autocrlf=true par défaut) : sans cela, .nvmrc,
+# .env et les scripts de _tools/ arrivent en CRLF et cassent bash et nvm
+* text=auto eol=lf
+
+# Binaires : jamais convertis
+*.gz    binary
+*.zip   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.avif  binary
+*.ico   binary
+*.pdf   binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.eot   binary
+*.mp4   binary
+*.webm  binary

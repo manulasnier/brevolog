@@ -1,0 +1,283 @@
+// COMMONS
+.btn {
+    .btn-base(var(--height-item),30px,30px,1px,1.6rem,700,none,2.8rem,15px);
+
+    margin: 0;
+    max-width: 380px;
+
+    @container (max-width: @bp-xmobile) {
+        padding: 0 20px;
+    }
+
+    span {
+        white-space: nowrap;
+    }
+
+    i {
+        &.icon-admin {
+            font-size: 2rem;
+        }
+    }
+
+    &.btn-big {
+        --height-item: @height-big-item;
+    }
+
+    &.btn-sml {
+        --height-item: @height-sml-item;
+
+        padding: 0 15px;
+    }
+
+    &.btn-more {
+        padding: 0 10px;
+        color: @color2;
+
+        &:hover {
+            color: @color;
+        }
+    }
+
+    &.only-picto {
+        &-laptop {
+            @media @laptop {
+                padding: 0;
+                max-width: var(--height-item);
+                width: var(--height-item);
+
+                span {
+                    display: none;
+                }
+            }
+        }
+
+        &-tablet {
+            @media @tablet {
+                padding: 0;
+                max-width: var(--height-item);
+                width: var(--height-item);
+
+                span {
+                    display: none;
+                }
+            }
+        }
+
+        &-mobile {
+            @media @mobile {
+                padding: 0;
+                max-width: var(--height-item);
+                width: var(--height-item);
+
+                span {
+                    display: none;
+                }
+            }
+        }
+
+        &-xmobile {
+            @media @xmobile {
+                padding: 0;
+                max-width: var(--height-item);
+                width: var(--height-item);
+
+                span {
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+.btn-color {
+    .btn-style(@color, #fff, @color2);
+}
+
+.btn-color2 {
+    .btn-style(@color2, #fff, @color);
+}
+
+.btn-color3 {
+    .btn-style(@color3, #fff, @color2);
+}
+
+.btn-success {
+    .btn-style(@success, #fff, @success);
+}
+
+.btn-warning {
+    .btn-style(@warning, #fff, @warning);
+}
+
+.btn-alert {
+    .btn-style(@alert, #fff, @alert);
+}
+
+.btn-grey {
+    .btn-style(transparent, @grey-light, @grey-lighter);
+}
+
+.btn-white {
+    .btn-style(#fff, @grey-light, #fff);
+}
+
+.btn-grey-light {
+    .btn-style(@grey-light, #fff);
+}
+
+.btn-back {
+    .btn-style(@grey, #fff);
+}
+
+.btn-more {
+    &:hover {
+        --more-color: @color;
+    }
+}
+
+.btn-toggle {
+    padding: 0;
+    position: relative;
+
+    &::before {
+        content: '';
+        min-height: 30px;
+        width: 60px;
+        border: 1px solid @grey-light;
+        .rounded(15px);
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 30px;
+        top: 50%;
+        margin-top: -12px;
+        min-width: 24px;
+        width: 24px;
+        height: 24px;
+        background-color: @color;
+        .rounded(50%);
+        .transition();
+    }
+
+    &:hover {
+        &::after {
+            background-color: @color2;
+            left: 6px;
+        }
+    }
+
+    &.is-on {
+        &::after {
+            background-color: @color2;
+            left: 6px;
+        }
+
+        &:hover {
+            &::after {
+                background-color: @color;
+                left: 30px;
+            }
+        }
+    }
+}
+
+// HEADINGS
+.h1 {
+    .font(@font,var(--fz-h1),600,none,1.1,0);
+}
+
+.h2 {
+    .font(@font,var(--fz-h2),600,none,1.1,0);
+}
+
+.h3 {
+    .font(@font,var(--fz-h3),400,none,1.1,0);
+}
+
+.h4 {
+    .font(@font,var(--fz-h4),400,none,1.1,0);
+}
+
+.h5 {
+    .font(@font,var(--fz-h5),400,none,1.1,0);
+}
+
+.smltxt {
+    font-size: var(--fz-sml);
+    opacity: 0.7;
+}
+
+.grey {
+    color: @grey !important;
+}
+
+.greytxt {
+    color: @grey-light !important;
+}
+
+.more {
+    background-color: var(--more-color);
+    min-width: 5px;
+    width: 5px;
+    height: 5px;
+    .flex-center(row,15px);
+    .rounded(50%);
+    .transition();
+
+    &::before,
+    &::after {
+        content: '';
+        background-color: var(--more-color);
+        min-width: 5px;
+        width: 5px;
+        height: 5px;
+        .flex-center();
+        .rounded(50%);
+        .transition();
+    }
+}
+
+/////// MARQUE — logo ML + baseline « Support » //////
+// Header : logo et baseline côte à côte ; connexion (.brand-lg) : empilés et centrés.
+.brand {
+    --brand-logo: 40px;
+    --brand-fz: 1.6rem;
+
+    text-decoration: none;
+    .flex(row,center,flex-start,12px);
+
+    img {
+        display: block;
+        flex-shrink: 0;
+        width: var(--brand-logo);
+        height: var(--brand-logo);
+    }
+
+    &.brand-lg {
+        --brand-logo: 72px;
+        --brand-fz: 1.8rem;
+
+        flex-direction: column;
+    }
+}
+
+.brand-txt {
+    font-size: var(--brand-fz);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: @color;
+}
+
+// Lien d'évitement : visible seulement au focus clavier
+.sr-only:not(:focus) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

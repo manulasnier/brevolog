@@ -1,0 +1,12 @@
+Options -Indexes
+RewriteEngine on
+
+# Fichiers cachés (.env.local, .cache, .git) et dossiers internes : jamais servis
+RewriteRule (^|/)\. - [F]
+RewriteRule ^(_src|classes|inc|pages|vendor)(/|$) - [F]
+RewriteRule ^(composer\.(json|lock)|.*\.md)$ - [F]
+
+# Tout le reste passe par index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.php [L]

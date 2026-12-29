@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="10.15 25.83 235.64 235.64">
+  <defs>
+    <style>
+      .cls-1{fill:url(#Unnamed_gradient_8)}
+      .cls-2{fill:#ffffff}
+    </style>
+    <radialGradient id="Unnamed_gradient_8" cx="127.9714" cy="143.6505" r="117.8176" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#145f99"/>
+      <stop offset="0.7538" stop-color="#0c4e82" data-vc-midpoint="0.7538"/>
+      <stop offset="1" stop-color="#053e6b"/>
+    </radialGradient>
+    <filter id="filter-1" filterUnits="userSpaceOnUse" x="33.1267" y="48.8058" width="189.6895" height="189.69" data-vc-blend="multiply" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dx="0" dy="0" result="shadow"/><feFlood flood-color="#222023" flood-opacity="1"/><feComposite in2="shadow" operator="in" result="paint"/><feMerge><feMergeNode in="paint"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <title>Manu Lasnier</title>
+  <g id="Calque_1" data-name="Calque 1">
+    <path d="M245.7888 143.6525 C245.7888 208.7184 193.0388 261.4684 127.9705 261.4684 C62.9021 261.4684 10.1541 208.7184 10.1541 143.6525 C10.1541 78.5832 62.9021 25.8327 127.9705 25.8327 C193.0388 25.8327 245.7888 78.5832 245.7888 143.6525 Z" class="cls-1"/>
+    <g filter="url(#filter-1)">
+      <g>
+        <polygon points="102.2263,71.8107 102.2263,71.922 73.4607,105.8283 56.1267,85.4015 56.1267,135.715 73.3962,156.1012 73.4607,156.027 73.5251,156.1032 102.2263,122.1222 102.2263,215.4958 132.3435,215.4958 132.3435,71.8107" class="cls-2"/>
+        <polygon points="199.8162,131.2726 199.8142,131.2746 199.7498,131.1984 171.0486,165.1794 171.0486,71.8058 140.9314,71.8058 140.9314,215.4958 171.0486,215.4958 171.0486,215.3766 199.8142,181.4723 199.8162,181.4743" class="cls-2"/>
+      </g>
+    </g>
+  </g>
+</svg>

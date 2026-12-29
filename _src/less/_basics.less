@@ -1,0 +1,87 @@
+/////// GENERAL /////
+html {
+    font-size: 62.5%;
+}
+
+body {
+    background-color: @bgcolor;
+    font-size: var(--fz-base);
+    line-height: 1.4;
+    font-family: @font;
+    color: @fontcolor;
+    min-height: 100vh;
+    .flex(column,stretch,space-between,0);
+
+    .main-content {
+        flex-grow: 1;
+    }
+}
+
+.logo {
+    img {
+        width: var(--logo-w);
+    }
+}
+
+// TOOLS
+.debug {
+    display: block;
+    padding: 20px;
+    margin: 20px 20px 40px 80px;
+    color: #eee;
+    background-color: #333;
+}
+
+a {
+    color: @fontcolor;
+    text-decoration: none;
+    .transition();
+
+    @media print {
+        text-decoration: underline;
+    }
+}
+
+.lnk {
+    color: @color;
+    text-decoration: underline;
+
+    &:hover {
+        color: @color2;
+    }
+}
+
+.legend {
+    color: @grey-light;
+    font-size: 1.5rem;
+}
+
+strong,
+b {
+    font-weight: 600;
+}
+
+abbr {
+    border-bottom: 1px dotted #555;
+}
+
+sup {
+    vertical-align: super;
+    font-size: 0.8em;
+}
+
+img.fluid {
+    max-width: 100%;
+}
+
+.ita {
+    font-style: italic !important;
+}
+
+.blur {
+    opacity: 0.4;
+}
+
+.mb-gap {
+    margin-bottom: var(--gcols-gap) !important;
+}

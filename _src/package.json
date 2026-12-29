@@ -1,0 +1,45 @@
+{
+    "name": "brevolog",
+    "version": "1.0.0",
+    "description": "Consultation locale des logs d'envoi d'emails Brevo",
+    "license": "GPL-3.0-only",
+    "private": true,
+    "authors": [
+        {
+            "name": "Manu Lasnier"
+        }
+    ],
+    "devDependencies": {
+        "autoprefixer": "^10.5.4",
+        "boatless": "0.0.8",
+        "clean-webpack-plugin": "^4.0.0",
+        "copy-webpack-plugin": "^14.0.0",
+        "css-loader": "^7.1.5",
+        "cssnano": "^9.0.2",
+        "image-minimizer-webpack-plugin": "^5.0.0",
+        "less": "~4.9.0",
+        "less-loader": "^13.0.0",
+        "mini-css-extract-plugin": "^2.10.2",
+        "postcss": "^8.5.26",
+        "postcss-less": "^6.0.0",
+        "postcss-loader": "^8.2.1",
+        "sharp": "^0.35.4",
+        "stylelint": "^17.14.1",
+        "stylelint-config-standard-less": "^4.1.0",
+        "stylelint-webpack-plugin": "^5.1.0",
+        "svgo": "^4.1.0",
+        "webpack": "^5.110.2",
+        "webpack-cli": "^7.2.3",
+        "webpack-manifest-plugin": "^6.0.1",
+        "webpack-remove-empty-scripts": "^1.1.1"
+    },
+    "scripts": {
+        "dev": "webpack --progress --color",
+        "watch": "webpack --progress --color --watch",
+        "build": "webpack --config-node-env production --progress --color"
+    },
+    "packageManager": "pnpm@12.10.1",
+    "engines": {
+        "npm": "utiliser-pnpm"
+    }
+}
