@@ -1,14 +1,12 @@
 <?php
 /**
  * Contenu HTML d'un email, affiché dans l'iframe du détail.
- * Le HTML vient de l'extérieur : aucun script ni formulaire, et les images distantes ne sont
- * chargées que sur demande, car elles peuvent contenir le pixel de suivi des ouvertures.
+ * Le HTML vient de l'extérieur : aucun script ni formulaire, seules les images distantes
+ * sont autorisées.
  */
-$images = isset($_GET['images']);
-
 header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-store');
-header("Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:".($images ? ' https: http:' : '')."; frame-ancestors 'self'");
+header("Content-Security-Policy: sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data: https: http:; frame-ancestors 'self'");
 
 $compte = COMPTES[(int) ($_GET['compte'] ?? 0)] ?? null;
 $message_id = is_string($_GET['message_id'] ?? null) ? $_GET['message_id'] : '';

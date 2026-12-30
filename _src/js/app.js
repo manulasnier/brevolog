@@ -39,16 +39,10 @@ $(document).ready(function () {
 
         let bouton = ligne.find('.js-detail').attr('aria-expanded', 'true')
         detail.find('.js-detail-infos').html(bouton.siblings('template').html())
-        detail.find('.js-images').prop('hidden', false)
         detail.find('.detail-content').scrollTop(0)
         charger(bouton.attr('data-contenu'))
         detail.addClass('open')
         detail[0].focus({ preventScroll: true })
-    })
-
-    $('.js-images').on('click', function () {
-        charger(detail.find('.apercu').attr('src') + '&images=1')
-        $(this).prop('hidden', true)
     })
 
     $('.js-detail-fermer').on('click', fermer)

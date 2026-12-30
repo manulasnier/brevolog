@@ -122,7 +122,11 @@
     }
 }
 
-// COMPTES - colonne de droite, sous le bouton Actualiser
+// COMPTES - colonne de droite, absente s'il n'y a qu'un compte
+body:not(:has(.comptes)) {
+    --aside-w: 0px;
+}
+
 .page-cols {
     flex-grow: 1;
     .flex(row,flex-start,flex-start,0);
@@ -154,16 +158,6 @@
     }
 }
 
-.comptes-heure {
-    white-space: nowrap;
-
-    @media @no-aside {
-        order: -1;
-        align-self: center;
-        margin-right: auto;
-    }
-}
-
 // QUOTA DU JOUR
 .jauge {
     --jauge-color: @color;
@@ -176,7 +170,13 @@
         --jauge-color: @alert;
     }
 
-    flex-shrink: 0;
+    .flex(row,center,flex-end,12px);
+
+    @media @mobile {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
 
     .legend {
         font-size: 1.8rem;
@@ -188,22 +188,19 @@
     }
 }
 
-.jauge-libelle {
-    @media (max-width: 767px) {
-        display: none;
-    }
-}
-
 .jauge-barre {
     width: 240px;
     height: 12px;
-    margin-top: 6px;
     overflow: hidden;
     background-color: @grey-lighter;
     .rounded(6px);
 
-    @media (max-width: 767px) {
-        width: 80px;
+    @media @laptop {
+        width: 120px;
+    }
+
+    @media @mobile {
+        width: 100px;
     }
 
     span {
@@ -218,11 +215,21 @@
 .table.journal {
     --table-cell: 190px minmax(0, 1.3fr) minmax(0, 1fr) 140px 60px;
 
+    // Avant .table-responsive, qui masque les en-têtes sur petit écran
+    .table-head {
+        min-height: 54px;
+    }
+
     .table-responsive(@bp-laptop);
 
     .table-cell {
         min-width: 0;
         overflow-wrap: anywhere;
+
+        // Le statut est sous le titre dans les fiches : pas de place à réserver au bouton
+        &:first-child {
+            padding-right: 0;
+        }
     }
 }
 
@@ -351,10 +358,6 @@
     min-height: 400px;
     border: 1px solid @grey-lighter;
     background-color: #fff;
-}
-
-.btn[hidden] {
-    display: none;
 }
 
 .er404 {

@@ -3,6 +3,16 @@
 .main-footer {
     min-height: 110px;
     .flex(row,center,flex-start);
+
+    // Centré sur le cadre blanc, que la colonne des comptes décale vers la gauche
+    .page-cols:has(.comptes) ~ & {
+        position: relative;
+        left: calc(var(--aside-w) / -2);
+
+        @media @no-aside {
+            left: 0;
+        }
+    }
 } // footer
 
 .footer-credit {
@@ -11,10 +21,7 @@
     text-transform: uppercase;
     letter-spacing: 0.1rem;
     font-weight: 600;
-
-    @media @mobile {
-        text-align: center;
-    }
+    text-align: center;
 
     a {
         color: @grey-light;

@@ -11,6 +11,19 @@
     background-color: @bgcolor;
     .flex(row,center,space-between,20px);
 
+    // Le bouton Actualiser s'aligne sur le bord droit du cadre blanc
+    @media @no-aside {
+        padding-right: var(--wrap-p);
+    }
+
+    @media @mobile {
+        gap: 10px;
+    }
+
+    @media @xmobile {
+        padding-right: var(--content-p);
+    }
+
     @media print {
         display: none;
     }
@@ -56,6 +69,10 @@
         flex-grow: 1;
         min-width: 0;
     }
+
+    @media @mobile {
+        gap: 10px;
+    }
 }
 
 .header-compte {
@@ -67,17 +84,24 @@
     white-space: nowrap;
 }
 
-.header-nav {
+.header-quota {
     flex-shrink: 0;
-    gap: 8px;
+    margin-left: auto;
+    text-align: right;
+}
 
-    > .btn {
-        @media @tablet {
-            padding: 0;
-            max-width: var(--height-item);
-            width: var(--height-item);
-        }
-    }
+.header-heure {
+    margin-top: 5px;
+    font-size: var(--fz-xsml);
+    color: @grey-light;
+    white-space: nowrap;
+}
+
+.header-actualiser {
+    flex-shrink: 0;
+    width: var(--height-item);
+    min-width: 0;
+    padding: 0;
 }
 
 .main-menu {

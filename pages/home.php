@@ -174,14 +174,11 @@ $emails = array_slice($emails, ($num_page - 1) * EMAILS_PAR_PAGE, EMAILS_PAR_PAG
             </div><!-- .content -->
         </main>
 
-        <?php if (!empty(COMPTES)) : ?>
+        <?php if (count(COMPTES) > 1) : ?>
             <nav class="comptes" aria-label="Comptes">
                 <?php foreach (COMPTES as $_id => $_compte) : ?>
                     <a href="<?= e($lien(['compte' => $_id])) ?>" class="btn <?= $_id === $id_compte ? 'btn-color2' : 'btn-grey hover-txt' ?>"<?= $_id === $id_compte ? ' aria-current="page"' : '' ?>><?= e($_compte['nom']) ?></a>
                 <?php endforeach; ?>
-                <?php if ($erreur === '') : ?>
-                    <p class="legend comptes-heure">Données de <?= date('H:i', $brevo->date_donnees) ?></p>
-                <?php endif; ?>
             </nav>
         <?php endif; ?>
     </div>
@@ -193,10 +190,7 @@ $emails = array_slice($emails, ($num_page - 1) * EMAILS_PAR_PAGE, EMAILS_PAR_PAG
         </div>
         <div class="detail-content">
             <div class="js-detail-infos"></div>
-            <div class="cols full mb20">
-                <h3 class="h3">Contenu</h3>
-                <button type="button" class="btn btn-sml btn-color2 invert js-images">Afficher les images</button>
-            </div>
+            <h3 class="h3 mb20">Contenu</h3>
             <iframe class="apercu" title="Contenu de l'email" sandbox=""></iframe>
         </div>
     </aside>

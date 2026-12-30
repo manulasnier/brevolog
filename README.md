@@ -28,7 +28,7 @@ Il n'y a pas de login : l'outil refuse toute requête qui ne vient pas du poste 
 
 Les clés restent dans `.env.local`, qui n'est ni versionné ni servi par Apache. Les réponses de Brevo sont gardées cinq minutes dans `.cache/`, protégé de la même façon.
 
-Le contenu des emails s'affiche sans script. Les images distantes ne se chargent que sur demande, pour ne pas déclencher le suivi des ouvertures.
+Le contenu des emails s'affiche sans script. Les images distantes se chargent à l'ouverture du détail, ce qui peut être compté par Brevo comme une ouverture de l'email.
 
 ## Limites
 
