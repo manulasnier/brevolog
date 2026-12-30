@@ -345,6 +345,28 @@ body:not(:has(.comptes)) {
     }
 }
 
+.suivi-dest {
+    border-bottom: 1px solid @grey-lighter;
+
+    summary {
+        padding: 10px 0;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+    }
+
+    .suivi {
+        padding-left: 20px;
+    }
+
+    li:last-child {
+        border-bottom: 0;
+    }
+
+    &:last-child {
+        margin-bottom: 20px;
+    }
+}
+
 .suivi-detail {
     flex-basis: 300px;
     flex-grow: 1;

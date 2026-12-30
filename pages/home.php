@@ -119,9 +119,13 @@ $emails = array_slice($emails, ($num_page - 1) * EMAILS_PAR_PAGE, EMAILS_PAR_PAG
                                 </ul>
                                 <ul class="table-body">
                                     <?php foreach ($emails as $_email) : ?>
+                                        <?php
+                                        $_nb = count($_email->destinataires);
+                                        $_adresse = $_email->destinataires[0]->adresse;
+                                        ?>
                                         <li class="table-row js-ligne">
                                             <div class="table-cell">
-                                                <span class="flag <?= $_email->statut->classe ?> invert"><?= e($_email->statut->libelle) ?></span>
+                                                <span class="flag <?= $_email->statut->classe ?> invert"><?= e($_email->statut->libelle) ?><?= $_nb > 1 && $_email->nb_echecs > 0 ? ' ('.$_email->nb_echecs.'/'.$_nb.')' : '' ?></span>
                                             </div>
                                             <div class="table-cell cell-titre">
                                                 <strong class="h3"><?= e($_email->sujet ?: 'Sujet non communiqué') ?></strong>
@@ -130,7 +134,10 @@ $emails = array_slice($emails, ($num_page - 1) * EMAILS_PAR_PAGE, EMAILS_PAR_PAG
                                                 <?php endif; ?>
                                             </div>
                                             <div class="table-cell" data-label="Destinataire">
-                                                <span class="grey"><?= e($_email->destinataire) ?></span>
+                                                <span class="grey"><?= e($_adresse) ?></span>
+                                                <?php if ($_nb > 1) : ?>
+                                                    <br><em class="smltxt">et <?= $_nb - 1 ?> autre<?= $_nb > 2 ? 's' : '' ?></em>
+                                                <?php endif; ?>
                                                 <?php if ($_email->statut->classe === 'alert' && $_email->statut->detail !== '') : ?>
                                                     <br><em class="smltxt motif"><?= e($_email->statut->detail) ?></em>
                                                 <?php endif; ?>
@@ -138,18 +145,27 @@ $emails = array_slice($emails, ($num_page - 1) * EMAILS_PAR_PAGE, EMAILS_PAR_PAG
                                             <div class="table-cell" data-label="Date"><?= $_email->date->format('d/m/Y H:i') ?></div>
                                             <div class="table-cell action">
                                                 <button type="button" class="btn btn-more js-detail" aria-label="Voir l'email" aria-expanded="false" aria-controls="detail"
-                                                    data-contenu="<?= e(HTTP.'contenu/?'.http_build_query(['compte' => $id_compte, 'message_id' => $_email->message_id, 'email' => $_email->destinataire])) ?>"><i class="icon-eye" aria-hidden="true"></i></button>
+                                                    data-contenu="<?= e(HTTP.'contenu/?'.http_build_query(['compte' => $id_compte, 'message_id' => $_email->message_id, 'email' => $_adresse])) ?>"><i class="icon-eye" aria-hidden="true"></i></button>
                                                 <template>
-                                                    <p class="mb20"><strong><?= e($_email->sujet ?: 'Sujet non communiqué') ?></strong><br><span class="greytxt">À <?= e($_email->destinataire) ?><?= $_email->expediteur !== '' ? ', de '.e($_email->expediteur) : '' ?></span></p>
-                                                    <ul class="suivi mb20">
-                                                        <?php foreach ($_email->evenements as $_ev) : ?>
-                                                            <li>
-                                                                <span class="greytxt"><?= $_ev->date->format('d/m/Y H:i:s') ?></span>
-                                                                <span class="flag <?= $_ev->classe ?> invert"><?= e($_ev->libelle) ?></span>
-                                                                <?php if ($_ev->detail !== '') : ?><span class="suivi-detail smltxt"><?= e($_ev->detail) ?></span><?php endif; ?>
-                                                            </li>
-                                                        <?php endforeach; ?>
-                                                    </ul>
+                                                    <p class="mb20"><strong><?= e($_email->sujet ?: 'Sujet non communiqué') ?></strong><br><span class="greytxt">À <?= $_nb > 1 ? $_nb.' destinataires' : e($_adresse) ?><?= $_email->expediteur !== '' ? ', de '.e($_email->expediteur) : '' ?></span></p>
+                                                    <?php foreach ($_email->destinataires as $_dest) : ?>
+                                                        <?php if ($_nb > 1) : ?>
+                                                            <details class="suivi-dest"<?= $_dest->statut->classe === 'alert' ? ' open' : '' ?>>
+                                                                <summary><?= e($_dest->adresse) ?> <span class="flag <?= $_dest->statut->classe ?> invert"><?= e($_dest->statut->libelle) ?></span></summary>
+                                                        <?php endif; ?>
+                                                        <ul class="suivi mb20">
+                                                            <?php foreach ($_dest->evenements as $_ev) : ?>
+                                                                <li>
+                                                                    <span class="greytxt"><?= $_ev->date->format('d/m/Y H:i:s') ?></span>
+                                                                    <span class="flag <?= $_ev->classe ?> invert"><?= e($_ev->libelle) ?></span>
+                                                                    <?php if ($_ev->detail !== '') : ?><span class="suivi-detail smltxt"><?= e($_ev->detail) ?></span><?php endif; ?>
+                                                                </li>
+                                                            <?php endforeach; ?>
+                                                        </ul>
+                                                        <?php if ($_nb > 1) : ?>
+                                                            </details>
+                                                        <?php endif; ?>
+                                                    <?php endforeach; ?>
                                                 </template>
                                             </div>
                                         </li>

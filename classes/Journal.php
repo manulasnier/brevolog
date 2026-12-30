@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Transforme les événements Brevo en liste d'emails : une ligne par message et par destinataire.
+ * Transforme les événements Brevo en liste d'emails : une ligne par envoi, avec le suivi de chaque destinataire.
  */
 class Journal
 {
@@ -37,31 +37,34 @@ class Journal
     ];
 
     /**
-     * @return array<int, object> emails, du plus récent au plus ancien
+     * @return array<int, object> envois, du plus récent au plus ancien
      */
     public static function grouper(array $evenements) : array
     {
         $emails = [];
 
         foreach ($evenements as $ev) {
-            $destinataire = $ev['email'] ?? '';
-            $cle = ($ev['messageId'] ?? '').'|'.mb_strtolower($destinataire);
+            $adresse = $ev['email'] ?? '';
+            $cle_adresse = mb_strtolower($adresse);
+            $message_id = $ev['messageId'] ?? '';
+            // Sans identifiant de message, rien ne permet de rapprocher deux destinataires
+            $cle = $message_id !== '' ? $message_id : '|'.$cle_adresse;
             $nom = self::ALIAS[$ev['event'] ?? ''] ?? ($ev['event'] ?? '');
             [$libelle, $classe, $poids] = self::EVENEMENTS[$nom] ?? [$nom, 'warning', 0];
 
             $emails[$cle] ??= (object) [
-                'message_id' => $ev['messageId'] ?? '',
-                'destinataire' => $destinataire,
+                'message_id' => $message_id,
                 'sujet' => '',
                 'expediteur' => '',
-                'evenements' => [],
+                'destinataires' => [],
             ];
 
             $email = $emails[$cle];
             if ($email->sujet === '') $email->sujet = $ev['subject'] ?? '';
             if ($email->expediteur === '') $email->expediteur = $ev['from'] ?? '';
 
-            $email->evenements[] = (object) [
+            $email->destinataires[$cle_adresse] ??= (object) ['adresse' => $adresse, 'evenements' => []];
+            $email->destinataires[$cle_adresse]->evenements[] = (object) [
                 'date' => (new DateTimeImmutable($ev['date'] ?? 'now'))->setTimezone(new DateTimeZone(date_default_timezone_get())),
                 'libelle' => $libelle,
                 'classe' => $classe,
@@ -71,11 +74,25 @@ class Journal
         }
 
         foreach ($emails as $email) {
-            // À la même seconde, l'ordre logique (envoyé, délivré, ouvert) départage
-            usort($email->evenements, fn($a, $b) => [$a->date, $a->poids] <=> [$b->date, $b->poids]);
+            foreach ($email->destinataires as $dest) {
+                // À la même seconde, l'ordre logique (envoyé, délivré, ouvert) départage
+                usort($dest->evenements, fn($a, $b) => [$a->date, $a->poids] <=> [$b->date, $b->poids]);
 
-            $email->date = $email->evenements[0]->date;
-            $email->statut = array_reduce($email->evenements, fn($max, $ev) => (!$max || $ev->poids >= $max->poids) ? $ev : $max);
+                $dest->statut = array_reduce($dest->evenements, fn($max, $ev) => (!$max || $ev->poids >= $max->poids) ? $ev : $max);
+            }
+
+            // Les échecs d'abord, puis par adresse
+            usort($email->destinataires, fn($a, $b) =>
+                [$a->statut->classe !== 'alert', $a->adresse] <=> [$b->statut->classe !== 'alert', $b->adresse]
+            );
+
+            $email->date = min(array_map(fn($dest) => $dest->evenements[0]->date, $email->destinataires));
+            $email->nb_echecs = count(array_filter($email->destinataires, fn($dest) => $dest->statut->classe === 'alert'));
+
+            // Statut de l'envoi : un échec s'il y en a un, sinon le destinataire le moins avancé
+            $email->statut = $email->nb_echecs > 0
+                ? $email->destinataires[0]->statut
+                : array_reduce($email->destinataires, fn($min, $dest) => (!$min || $dest->statut->poids < $min->poids) ? $dest->statut : $min);
         }
 
         usort($emails, fn($a, $b) => $b->date <=> $a->date);
@@ -84,14 +101,14 @@ class Journal
     }
 
     /**
-     * Garde les emails dont le sujet, le destinataire ou l'expéditeur contient le texte.
+     * Garde les emails dont le sujet, un destinataire ou l'expéditeur contient le texte.
      */
     public static function rechercher(array $emails, string $texte) : array
     {
         if ($texte === '') return $emails;
 
         return array_values(array_filter($emails, fn($email) =>
-            mb_stripos($email->sujet.' '.$email->destinataire.' '.$email->expediteur, $texte) !== false
+            mb_stripos($email->sujet.' '.implode(' ', array_column($email->destinataires, 'adresse')).' '.$email->expediteur, $texte) !== false
         ));
     }
 

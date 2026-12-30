@@ -2,7 +2,7 @@
 
 Outil local pour consulter les logs d'envoi d'emails de [Brevo](https://www.brevo.com), avec un ou plusieurs comptes.
 
-Chaque ligne correspond à un email : son dernier statut, son sujet, son destinataire et sa date. Le détail montre toutes les étapes (envoyé, délivré, ouvert, cliqué, rejeté...) et le contenu de l'email quand Brevo l'a conservé.
+Chaque ligne correspond à un envoi : son statut, son sujet, ses destinataires et sa date. Avec plusieurs destinataires, le statut affiché est celui d'un échec s'il y en a un, sinon celui du destinataire le moins avancé. Le détail montre, pour chaque destinataire, toutes les étapes (envoyé, délivré, ouvert, cliqué, rejeté...) et le contenu de l'email quand Brevo l'a conservé.
 
 ## Installation
 
@@ -34,7 +34,7 @@ Le contenu des emails s'affiche sans script. Les images distantes se chargent à
 
 - La jauge compare les envois du jour aux 300 emails quotidiens du plan gratuit. Pour un autre plafond, modifier `QUOTA_JOUR` dans `inc/conf.php`.
 - Brevo accepte 5 lectures du journal par minute, sur 90 jours au plus.
-- Au-delà de 7 500 événements sur une période, seuls les plus récents sont affichés. Chercher une adresse email complète interroge Brevo sur ce seul destinataire.
+- Au-delà de 7 500 événements sur une période, seuls les plus récents sont affichés. Chercher une adresse email complète interroge Brevo sur ce seul destinataire : les autres destinataires du même envoi n'apparaissent alors pas.
 
 ## Licence
 
