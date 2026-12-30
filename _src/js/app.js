@@ -61,4 +61,4 @@ $(document).ready(function () {
     }).on('blur', function () {
         $(this).closest('.js-searchbar').removeClass('focus')
     })
-})
+});
