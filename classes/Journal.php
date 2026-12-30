@@ -32,11 +32,8 @@ class Journal
     ];
 
     public const FILTRES = [
-        'tous'    => 'Tous',
-        'delivre' => 'Délivrés',
-        'ouvert'  => 'Ouverts',
-        'attente' => 'En attente',
-        'echec'   => 'En échec',
+        'tous'  => 'Tous',
+        'echec' => 'En échec',
     ];
 
     /**
@@ -104,9 +101,6 @@ class Journal
     public static function filtrer(array $emails, string $filtre) : array
     {
         return array_values(array_filter($emails, fn($email) => match ($filtre) {
-            'delivre' => $email->statut->classe === 'success',
-            'ouvert' => $email->statut->classe === 'success' && $email->statut->poids >= self::EVENEMENTS['opened'][2],
-            'attente' => $email->statut->classe === 'warning',
             'echec' => $email->statut->classe === 'alert',
             default => true,
         }));

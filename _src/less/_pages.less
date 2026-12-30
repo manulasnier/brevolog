@@ -4,10 +4,22 @@
     --form-border-color: @grey-lighter;
 }
 
+// Filtres et recherche : la barre couvre le haut du cadre et reste sous le header au défilement
 .head-page {
-    margin-bottom: 20px;
+    position: sticky;
+    top: var(--header-h);
+    z-index: 100;
+    margin: calc(var(--content-p) * -1) calc(var(--content-p) * -1) 0;
+    padding: var(--content-p) var(--content-p) 20px;
     align-items: center;
     justify-content: space-between;
+    background-color: #fff;
+    .rounded(20px);
+
+    // Sur plusieurs lignes, elle prendrait trop de place à l'écran
+    @media @mobile {
+        position: static;
+    }
 }
 
 .tickets-tabs {
@@ -23,7 +35,9 @@
     --cols-gap: 10px;
     --form-bg: #fff;
 
+    flex-grow: 1;
     flex-wrap: wrap;
+    justify-content: flex-end;
 
     label {
         margin-bottom: 0;
@@ -31,6 +45,95 @@
 
     input[type="date"] {
         width: auto;
+    }
+}
+
+// RECHERCHE
+.recherche {
+    flex-grow: 1;
+    flex-basis: 200px;
+    max-width: 345px;
+    height: var(--height-item);
+    background-color: #fff;
+    border: 1px solid @grey-lighter;
+    padding: 0 18px;
+    gap: 10px;
+    .flex(row,center,flex-start);
+    .rounded(calc(var(--height-item) / 2));
+
+    @media @mobile {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    &.focus {
+        border-color: @color;
+    }
+
+    i {
+        font-size: 2.8rem;
+        color: @color;
+        flex-shrink: 0;
+    }
+
+    input {
+        border: 0 none;
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: var(--fz-base);
+        color: @grey;
+        width: 100%;
+
+        &::placeholder {
+            color: @grey-light;
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+}
+
+// COMPTES - colonne de droite, sous le bouton Actualiser
+.page-cols {
+    flex-grow: 1;
+    .flex(row,flex-start,flex-start,0);
+
+    @media @no-aside {
+        flex-direction: column-reverse;
+        justify-content: flex-end;
+    }
+
+    .main-content {
+        min-width: 0;
+    }
+}
+
+.comptes {
+    position: sticky;
+    top: var(--header-h);
+    flex-shrink: 0;
+    width: var(--aside-w);
+    padding: var(--content-p) var(--content-p) 0 0;
+    .flex(column,flex-end,flex-start,8px);
+
+    @media @no-aside {
+        position: static;
+        width: 100%;
+        padding: 0 var(--content-p) 15px;
+        flex-flow: row wrap;
+        justify-content: flex-end;
+    }
+}
+
+.comptes-heure {
+    white-space: nowrap;
+
+    @media @no-aside {
+        order: -1;
+        align-self: center;
+        margin-right: auto;
     }
 }
 
@@ -46,24 +149,41 @@
         --jauge-color: @alert;
     }
 
+    flex-shrink: 0;
+
+    .legend {
+        font-size: 1.8rem;
+        white-space: nowrap;
+    }
+
     strong {
         color: var(--jauge-color);
     }
 }
 
+.jauge-libelle {
+    @media (max-width: 767px) {
+        display: none;
+    }
+}
+
 .jauge-barre {
-    width: 190px;
-    height: 8px;
-    margin-top: 5px;
+    width: 240px;
+    height: 12px;
+    margin-top: 6px;
     overflow: hidden;
     background-color: @grey-lighter;
-    .rounded(4px);
+    .rounded(6px);
+
+    @media (max-width: 767px) {
+        width: 80px;
+    }
 
     span {
         display: block;
         height: 100%;
         background-color: var(--jauge-color);
-        .rounded(4px);
+        .rounded(6px);
     }
 }
 
@@ -99,7 +219,89 @@
     -webkit-box-orient: vertical;
 }
 
-// DÉTAIL
+.js-ligne {
+    cursor: pointer;
+
+    &.active {
+        background-color: @color-s;
+    }
+}
+
+// DÉTAIL - panneau latéral, la liste reste utilisable à côté
+.detail {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9000;
+    width: 100%;
+    max-width: 720px;
+    background-color: #fff;
+    border-left: 1px solid @grey-lighter;
+    box-shadow: 0 0 40px rgb(15 61 99 / 0.15);
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 0.25s ease, visibility 0s 0.25s;
+    .flex(column,stretch,flex-start,0);
+
+    &.open {
+        visibility: visible;
+        transform: none;
+        transition: transform 0.25s ease;
+    }
+
+    &:focus {
+        outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &,
+        &.open {
+            transition: none;
+        }
+    }
+
+    @media print {
+        display: none;
+    }
+}
+
+.detail-head {
+    flex-shrink: 0;
+    padding: 20px var(--content-p);
+    border-bottom: 1px solid @grey-lighter;
+    .flex(row,center,space-between,20px);
+
+    .h2 {
+        margin-bottom: 0;
+    }
+
+    button {
+        color: @color;
+
+        &:hover {
+            color: @color2;
+        }
+    }
+
+    i {
+        font-size: 3rem;
+    }
+}
+
+.detail-content {
+    flex-grow: 1;
+    min-height: 0;
+    padding: var(--content-p);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    .flex(column,stretch,flex-start,0);
+
+    > * {
+        flex-shrink: 0;
+    }
+}
+
 .suivi {
     li {
         padding: 10px 0;
@@ -118,7 +320,8 @@
 .apercu {
     display: block;
     width: 100%;
-    height: 60vh;
+    flex-grow: 1;
+    min-height: 400px;
     border: 1px solid @grey-lighter;
     background-color: #fff;
 }

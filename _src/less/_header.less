@@ -41,44 +41,30 @@
     }
 }
 
-.header-search {
-    flex-grow: 1;
-    max-width: 345px;
-    height: var(--height-item);
-    background-color: #fff;
-    border: 1px solid @grey-lighter;
-    padding: 0 18px;
-    gap: 10px;
-    .flex(row,center,flex-start);
-    .rounded(calc(var(--height-item) / 2));
+// Nom du compte et jauge, calés sur les bords du cadre blanc
+.header-infos {
+    --infos-marge: ~"calc(max(0px, (100% - var(--aside-w) - var(--wrap-w)) / 2) + var(--wrap-p))";
 
-    &.focus {
-        border-color: @color;
+    position: absolute;
+    // Quand le cadre passe sous le logo, le nom se place juste après lui
+    left: ~"max(var(--infos-marge), 215px)";
+    right: ~"calc(var(--aside-w) + var(--infos-marge))";
+    .flex(row,center,space-between,20px);
+
+    @media @no-aside {
+        position: static;
+        flex-grow: 1;
+        min-width: 0;
     }
+}
 
-    i {
-        font-size: 2.8rem;
-        color: @color;
-        flex-shrink: 0;
-    }
-
-    input {
-        border: 0 none;
-        background: transparent;
-        padding: 0;
-        margin: 0;
-        font-size: var(--fz-base);
-        color: @grey;
-        width: 100%;
-
-        &::placeholder {
-            color: @grey-light;
-        }
-
-        &:focus {
-            outline: none;
-        }
-    }
+.header-compte {
+    overflow: hidden;
+    font-size: var(--fz-h2);
+    font-weight: 600;
+    color: @color2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .header-nav {

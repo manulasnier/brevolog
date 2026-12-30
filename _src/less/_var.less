@@ -83,6 +83,9 @@
 @bp-xmobile: 489px;
 @xmobile:    ~"(max-width: @{bp-xmobile})";
 
+// En dessous, la colonne des comptes ne tient plus à côté de la liste
+@no-aside: ~"(max-width: 1500px)";
+
 @only-desktop-xxl:  ~"(min-width: 1920px)";
 @only-desktop-wide: ~"(min-width: 1200px) and (max-width: @{bp-desktop-wide})";
 @only-desktop:      ~"(min-width: 1000px) and (max-width: @{bp-desktop})";
@@ -97,15 +100,11 @@
 // Largeur mini d'une colonne « auteur » (avatar 46px + gap + nom sur une ligne)
 @col-author: 190px;
 
-// POPUP //
-// Marge haute/basse du popup : sert à la fois au décalage et au calcul de sa hauteur max
-@popup-gap: 8%;
-@popup-gap-laptop: 5%;
-
 :root {
     --wrap-w: 1770px;
     --wrap-p: 15px;
     --header-w: 300px;
+    --aside-w: 220px;
     --header-h: 120px;
     --logo-w: 230px;
     --content-p: 25px;

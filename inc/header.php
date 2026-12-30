@@ -8,13 +8,19 @@
     </a>
 
     <?php if (!empty(COMPTES)) : ?>
-        <form class="header-search js-searchbar" method="get" action="<?= HTTP ?>" role="search">
-            <i class="icon-search" aria-hidden="true"></i>
-            <input type="search" name="q" value="<?= e($recherche) ?>" placeholder="Sujet, destinataire..." aria-label="Rechercher un email">
-            <?php foreach (['compte' => $id_compte, 'du' => $du, 'au' => $au, 'statut' => $filtre] as $_nom => $_valeur) : ?>
-                <input type="hidden" name="<?= $_nom ?>" value="<?= e($_valeur) ?>">
-            <?php endforeach; ?>
-        </form>
+        <div class="header-infos">
+            <p class="header-compte"><?= e(COMPTES[$id_compte]['nom']) ?></p>
+
+            <?php if ($envois !== null) : ?>
+                <?php $taux = min(100, $envois / QUOTA_JOUR * 100); ?>
+                <div class="jauge<?= $taux >= 100 ? ' alert' : ($taux >= 80 ? ' warning' : '') ?>">
+                    <span class="legend"><strong><?= $envois ?></strong> / <?= QUOTA_JOUR ?><span class="jauge-libelle"> envois aujourd'hui</span></span>
+                    <div class="jauge-barre" role="meter" aria-label="Quota d'envoi du jour" aria-valuemin="0" aria-valuemax="<?= QUOTA_JOUR ?>" aria-valuenow="<?= min($envois, QUOTA_JOUR) ?>">
+                        <span style="width: <?= round($taux, 1) ?>%"></span>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </div>
 
         <div class="header-nav cols">
             <a class="btn btn-color" href="<?= e($lien(['actualiser' => 1])) ?>">

@@ -18,7 +18,7 @@ L'interface reprend celle du projet `support` (mêmes LESS, même police d'icôn
 | `inc/conf.php` | Constantes : URL de l'API, cache, période, pagination |
 | `classes/Brevo.php` | Lecture des comptes, appels à l'API, cache, messages d'erreur |
 | `classes/Journal.php` | Regroupe les événements par email, calcule le statut, filtre |
-| `pages/home.php` | Liste et popup de détail |
+| `pages/home.php` | Liste et panneau latéral de détail |
 | `pages/contenu.php` | HTML d'un email, isolé par CSP et iframe `sandbox` |
 | `_src/` | Sources LESS et JS, compilées dans `dist/` |
 
